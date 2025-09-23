@@ -12,3 +12,8 @@ migrate-up:
 .PHONY: migrate-dow
 migrate-down:
 	@migrate -path $(MIGRATION_PATH) -database "$(DB_ADDR)" down $(filter-out $@,$(MAKECMDGOALS))
+
+
+.PHONY: seed
+seed:
+	@go run ./cmd/migrate/seed/main.go -db "$(DB_ADDR)"

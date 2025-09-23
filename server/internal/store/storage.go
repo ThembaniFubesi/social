@@ -4,10 +4,12 @@ import (
 	"context"
 	"database/sql"
 	"errors"
+	"time"
 )
 
 var (
-	ErrorNotFound = errors.New("not found")
+	ErrorNotFound        = errors.New("not found")
+	QueryTimeoutDuration = 5 * time.Second
 )
 
 type Storage struct {
@@ -22,6 +24,7 @@ type Storage struct {
 	}
 	Comments interface {
 		GetByPostID(context.Context, int) ([]Comment, error)
+		Create(context.Context, *Comment) error
 	}
 }
 
